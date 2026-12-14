@@ -7,7 +7,7 @@ name = "kr-event-feed-parser"
 version = "0.1.0"
 description = "Normalise Korean event and survey announcements into JSON/TSV: deadline with D-day, prize value and count, entry channels, and eligibility conditions."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "kr-event-feed-parser contributors" }]
 keywords = ["korean", "nlp", "parser", "event", "giveaway", "survey", "d-day", "crawler"]

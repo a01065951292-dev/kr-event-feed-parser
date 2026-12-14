@@ -70,7 +70,7 @@ guess, and the runner-up dates are kept in `candidates` so you can audit a wrong
 pipx install kr-event-feed-parser     # or: pip install kr-event-feed-parser
 ```
 
-Python 3.9+. No third-party dependencies, no network access.
+Python 3.10+. No third-party dependencies, no network access.
 
 From a checkout:
 
