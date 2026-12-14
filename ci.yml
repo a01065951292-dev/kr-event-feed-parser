@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+
+      - name: Unit and integration tests
+        run: pytest -q
+
+      - name: Parse the bundled examples
+        run: |
+          kr-event-feed-parser parse examples/notices --today 2026-12-15 --summary
+          kr-event-feed-parser parse examples/notices --today 2026-12-15 \
+            --format tsv -o /tmp/events.tsv
+          python - <<'PY'
+          import csv, pathlib
+          rows = list(csv.DictReader(pathlib.Path("/tmp/events.tsv").open(encoding="utf-8"), delimiter="\t"))
+          assert len(rows) == 4, rows
+          by_source = {pathlib.Path(r["source"]).name: r for r in rows}
+          assert by_source["city-festival.txt"]["deadline_date"] == "2026-12-20"
+          assert by_source["city-festival.txt"]["prize_pool_krw"] == "250000"
+          assert by_source["past-event.txt"]["status"] == "closed"
+          assert "instagram_dm" in by_source["city-festival.txt"]["channels"]
+          print("examples ok:", len(rows), "notices")
+          PY
+
+      - name: Only-open filter
+        run: |
+          count=$(kr-event-feed-parser parse examples/notices --today 2026-12-15 --only-open --format jsonl | wc -l)
+          test "$count" -eq 3
