@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kr-event-feed-parser"
+version = "0.1.0"
+description = "Normalise Korean event and survey announcements into JSON/TSV: deadline with D-day, prize value and count, entry channels, and eligibility conditions."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "kr-event-feed-parser contributors" }]
+keywords = ["korean", "nlp", "parser", "event", "giveaway", "survey", "d-day", "crawler"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Natural Language :: Korean",
+  "Topic :: Text Processing :: Linguistic",
+  "Environment :: Console",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+kr-event-feed-parser = "kr_event_feed_parser.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
